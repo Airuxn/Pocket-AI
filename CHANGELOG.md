@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## v1.0.2
+
+Signed with a new release key: uninstall v1.0.1 or earlier before installing.
+
+- Fix crash reports being saved as empty files: the fsync step reopened the file and truncated it.
+- Write fatal crash reports synchronously so they are complete before the default handler ends the process.
+- Fix Dolphin models being identified as Microsoft Phi ("dolphin" contains "phi").
+- Fix orphan mmproj cleanup reporting when two model syncs run concurrently.
+- Update the toolchain (AGP 9.5, Kotlin, KSP, Compose BOM 2026.11.01) and compile against Android API 37.2.
+- Relicense under the PolyForm Noncommercial License 1.0.0.
+
 ## v1.0.1
 
 This release bundles all post-v1.0.0 work into a single production commit.
