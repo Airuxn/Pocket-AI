@@ -29,12 +29,21 @@ echo "Local backup: $BACKUP_APK"
 NOTES="$(cat <<EOF
 ## Pocket AI ${TAG}
 
-Vision LMK diagnostics + smaller images for **Android arm64** (Android 8+).
+Bug-fix release for **Android arm64** (Android 8+).
 
-### Highlights
-- Process-kill export: mid-vision LMK no longer hides behind the old bench report
-- Bench checkpoint before \`with_image_count\`
-- Smaller VLM images (384px / 256px Gemma) to reduce kills mid-eval
+> **Reinstall required.** This release is signed with a new key, so it cannot be
+> installed over v1.0.1 or earlier. Uninstall the old app first; this removes its
+> chats and downloaded models from the device.
+
+### Fixes
+- Crash reports are saved with their content (v1.0.1 wrote them as empty files)
+- Fatal crash reports are written completely before the app closes
+- Dolphin models are no longer identified as Microsoft Phi
+- Removing unused vision projector files reports correctly when two syncs overlap
+
+### Changed
+- Built with current Android tooling (AGP 9.5, Compose 1.13, compile SDK 37.2)
+- Licensed under the PolyForm Noncommercial License 1.0.0
 
 ### Install
 Download \`app-release.apk\` below and open on your device.
