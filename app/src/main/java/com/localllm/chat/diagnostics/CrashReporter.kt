@@ -47,7 +47,8 @@ object CrashReporter {
         appContext = app.applicationContext
         defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
-            saveReport(
+            // Synchronous: the default handler below kills the process, which would drop a queued write.
+            writeReportSync(
                 kind = "FATAL_CRASH",
                 throwable = throwable,
                 context = mapOf("thread" to thread.name),
