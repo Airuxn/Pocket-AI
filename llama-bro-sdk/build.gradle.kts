@@ -10,7 +10,11 @@ val hasLlamaCpp = llamaCppDir.resolve("CMakeLists.txt").exists()
 
 android {
     namespace = "com.suhel.llamabro.sdk"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 26
