@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Airuxn/Pocket-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/Pocket-AI/actions/workflows/ci.yml)
 [![codecov](https://img.shields.io/codecov/c/github/Airuxn/Pocket-AI)](https://codecov.io/gh/Airuxn/Pocket-AI)
-[![License](https://img.shields.io/github/license/Airuxn/Pocket-AI?v=2)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
 **Quality:** CI (unit tests + JaCoCo coverage, lint, debug build) · CodeQL · Dependabot · manual [Release workflow](.github/workflows/release.yml) for APK · Vercel `ignoreCommand` waits for CI + CodeQL if hosted on Vercel
 
@@ -191,7 +191,7 @@ See [SECURITY.md](SECURITY.md) for data handling, web search, and reporting.
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see the [LICENSE](LICENSE) file for details. You may use, study and modify it for personal, educational and research purposes; commercial use is not permitted.
 
 Downloaded GGUF models remain subject to their upstream licenses (see each model card on Hugging Face). Optional **web search** sends queries to DuckDuckGo — use only for data you are allowed to access.
 

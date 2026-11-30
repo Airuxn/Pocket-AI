@@ -61,4 +61,4 @@ Be respectful and constructive. Maintainers may close issues or PRs that are off
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contributions will be licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).

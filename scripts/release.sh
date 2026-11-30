@@ -39,7 +39,7 @@ Vision LMK diagnostics + smaller images for **Android arm64** (Android 8+).
 ### Install
 Download \`app-release.apk\` below and open on your device.
 
-Build ${VERSION_CODE} · Kotlin + Jetpack Compose · MIT License
+Build ${VERSION_CODE} · Kotlin + Jetpack Compose · PolyForm Noncommercial License
 EOF
 )"
 
