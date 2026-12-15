@@ -216,11 +216,6 @@ class CrashReporterTest {
         val handler = Thread.getDefaultUncaughtExceptionHandler()!!
         handler.uncaughtException(Thread.currentThread(), RuntimeException("fatal boom"))
 
-        val deadline = System.currentTimeMillis() + 5_000
-        while (System.currentTimeMillis() < deadline && reportFiles().isEmpty()) {
-            Thread.sleep(10)
-        }
-
         assertTrue(prefs().getBoolean("pending_show", false))
         assertTrue(CrashReporter.hasPendingStartupReport())
         val report = CrashReporter.getLastReport()!!
