@@ -17,7 +17,7 @@
 ## Network
 
 - **HTTPS only** — `network_security_config` blocks cleartext traffic.
-- **Web search** runs only when a tool-capable model (Qwen3 1.7B, Llama 3.2 3B) emits a `web_search` tool call. Queries go to DuckDuckGo.
+- **Web search** runs only when a tool-capable model (Llama 3.2 1B, Qwen3 1.7B, Llama 3.2 3B) emits a `web_search` tool call. Queries go to DuckDuckGo.
 - **Model downloads** use URLs from [`models.json`](models.json) (Hugging Face). Verify checksums via expected byte sizes in the catalog.
 
 ## Android surface

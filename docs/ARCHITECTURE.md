@@ -1,5 +1,7 @@
 # Architecture — Pocket AI
 
+[← Documentation](README.md)
+
 ## Modules
 
 | Module | Role |
@@ -35,7 +37,7 @@ Per-model prompts in `PromptProfile.kt`. Benchmarks in `scripts/prompt-benchmark
 
 ## Testing
 
-See [docs/TESTING.md](TESTING.md) for the full layered strategy.
+See [TESTING.md](TESTING.md) for the full layered strategy.
 
 - `./gradlew test` — JVM + Robolectric unit tests; feeds the Codecov badge.
 - `./gradlew connectedAndroidTest` — emulator tests for Compose UI and native glue.

@@ -4,7 +4,7 @@ Thank you for your interest in **Pocket AI** (Airux Pocket AI on device).
 
 ## Before you start
 
-- Read [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Read [README.md](README.md) and the [documentation index](docs/README.md).
 - Search [existing issues](https://github.com/Airuxn/Pocket-AI/issues) to avoid duplicates.
 - For security issues, see [SECURITY.md](SECURITY.md) — please do not file public bugs for exploits.
 

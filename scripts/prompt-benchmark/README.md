@@ -25,7 +25,7 @@ Results: `benchmark-results/latest.json`
 
 ```bash
 python3 scripts/prompt-benchmark/tool_benchmark.py --skip-download \
-  --models qwen3-1.7b-q4 llama3.2-3b-q4
+  --models llama3.2-1b-q4 qwen3-1.7b-q4 llama3.2-3b-q4
 ```
 
 Results: `benchmark-results/tool-latest.json`

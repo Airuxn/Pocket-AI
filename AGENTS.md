@@ -3,6 +3,8 @@
 Standard **Gradle + Kotlin + Compose** Android app with a custom llama.cpp JNI module.
 Brand: **Pocket AI** · GitHub: `Airuxn/Pocket-AI`
 
+Public docs: [README.md](README.md) · [docs/README.md](docs/README.md) · [docs/development.md](docs/development.md)
+
 ### Build
 
 ```bash
@@ -13,7 +15,7 @@ bash scripts/gradle-release.sh        # signed release → dist/app-release.apk
 bash scripts/release.sh               # build + GitHub release
 ```
 
-Requirements: JDK 17+, Android SDK platform **36**, build-tools **35.0.0**, `ANDROID_HOME`.
+Requirements: JDK 17+, Android SDK compile **37.2**, targetSdk **36**, `ANDROID_HOME`.
 
 ### Modules
 

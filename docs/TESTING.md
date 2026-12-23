@@ -1,5 +1,7 @@
 # Testing strategy
 
+[← Documentation](README.md)
+
 Pocket AI is an Android app with a native llama.cpp stack. A single test
 layer cannot cover everything honestly, so we split quality into three
 tiers that match where each piece of code actually runs.
@@ -84,8 +86,9 @@ python3 scripts/prompt-benchmark/run_all.py --skip-download
 ```
 
 Validates that the XML tool-call format works against actual quantized models
-before a release enables `native_tools` for a new catalog entry. This is the
-reason only Qwen3 1.7B and Llama 3.2 3B currently expose `web_search`.
+before a release enables `native_tools` for a new catalog entry. Today
+Llama 3.2 1B, Qwen3 1.7B, and Llama 3.2 3B expose `web_search` in
+`capabilities.json`.
 
 ### On-device benchmark
 

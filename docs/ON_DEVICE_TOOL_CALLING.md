@@ -1,6 +1,8 @@
 # How on-device tool calling works in Pocket AI
 
-Pocket AI runs small LLMs locally on Android (llama.cpp via JNI). Two catalog models — **Qwen3 1.7B** and **Llama 3.2 3B** — can call a single native tool: **`web_search`**. Everything else (inference, parsing, the tool loop) stays on-device until the model actually decides to search; only then does the app open a short HTTPS request to DuckDuckGo.
+[← Documentation](README.md)
+
+Pocket AI runs small LLMs locally on Android (llama.cpp via JNI). Three catalog models — **Llama 3.2 1B**, **Qwen3 1.7B**, and **Llama 3.2 3B** — can call a single native tool: **`web_search`**. Everything else (inference, parsing, the tool loop) stays on-device until the model actually decides to search; only then does the app open a short HTTPS request to DuckDuckGo.
 
 This document walks through the design, the XML format we use, and the trade-offs we hit shipping tool use on a phone with ~6–8 GB RAM.
 
@@ -28,7 +30,7 @@ We chose model-initiated calls, gated per model in `capabilities.json`, with a b
 User message
     │
     ▼
-ChatEngine ──► PromptProfile + memory + optional photo inject
+ChatEngine ──► PromptProfile + memory + optional photo (vision models)
     │
     ▼
 LlmRuntime ──► load GGUF, attach XmlToolFormats to ModelProfile
@@ -168,7 +170,7 @@ These rules exist because small models otherwise over-trigger search (latency + 
 - **`capabilities.json`** — duplicated under `app/src/main/assets/`; CI keeps them in sync
 - **`XmlToolFormatsTest`** — unit tests for alternate parameter names (`q`, `search_query`) and malformed Llama output (real crashes we fixed in v2.3.x)
 
-We only enable native tools on models that pass benchmark thresholds — today that is Qwen3 1.7B and Llama 3.2 3B.
+We only enable native tools on models that pass benchmark thresholds — today that is Llama 3.2 1B, Qwen3 1.7B, and Llama 3.2 3B (`capabilities.json`).
 
 ---
 
@@ -183,7 +185,7 @@ We only enable native tools on models that pass benchmark thresholds — today t
 **Current limits**
 
 - One tool (`web_search`); no parallel tool calls in UI copy
-- Tool quality depends on model size — 1.7B–3B is the practical floor today
+- Tool quality depends on model size — the catalog enables tools from 1B upward after the offline benchmark
 - DuckDuckGo rate limits and snippet quality vary; no Google/Bing integration by design
 - Tool loops double generation cost (latency + battery) on search turns
 
@@ -207,4 +209,4 @@ We only enable native tools on models that pass benchmark thresholds — today t
 | `app/src/main/assets/capabilities.json` | Which models get tools |
 | `scripts/prompt-benchmark/tool_benchmark.py` | Pre-release tool-call scoring |
 
-See also [ARCHITECTURE.md](ARCHITECTURE.md) for the full chat pipeline and native stack.
+See also [ARCHITECTURE.md](ARCHITECTURE.md) for the full chat pipeline and native stack, and the [documentation index](README.md).
